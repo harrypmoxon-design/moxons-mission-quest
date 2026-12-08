@@ -1,7 +1,7 @@
 {
-  "name": "Mission: Sam",
-  "short_name": "Mission: Sam",
-  "description": "Little missions. Big love. Earn points, unlock rewards and collect badges together.",
+  "name": "Mission: Us",
+  "short_name": "Mission: Us",
+  "description": "Little missions. Big love. Send each other missions, earn points, unlock rewards and collect badges together.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

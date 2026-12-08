@@ -1,0 +1,120 @@
+PASS title is "Mission: Us"
+PASS onboarding asks which person (Harry / Sam)
+PASS no Game Master / Player wording on onboarding
+PASS each phone knows its person
+PASS manifest loads (name Mission: Us) — {"ok":true,"name":"Mission: Us","icons":4}
+PASS service worker active, cache mission-us-v1.1.0 — {"st":"activated","keys":["mission-us-v1.1.0"]}
+PASS apple-touch-icon + iOS meta
+PASS Sam links up via Harry's hello
+PASS pair adopted and linked
+PASS opening own link on own phone is handled kindly
+PASS Harry's Send tab lists Sam's pack: 120 missions (spicy hidden)
+PASS no Spicy category visible while spicy mode is off
+PASS Sam receives Harry's mission
+PASS points not awarded before approval
+PASS Sam: approval +15 with verification code — 🎉 Approved!  Love Note Ambush  +15 pts  Includes 5 bonus points 🎁  💬 Harry: “Best note ever”  Ver
+PASS balances: Sam 15, Harry 0 (both phones agree)
+PASS replayed verification not double counted
+PASS Sam's Send tab lists Harry's pack: 90 missions
+PASS Harry's categories (Acts of Service, Dad Prep, Pamper Sam, …) — ✨ All|💕 Romance|🧰 Acts of Service|👨‍🍼 Dad Prep|🧸 Cozy|🧭 Adventure|🍰 Foodie|🤪 Silly|💆 Pamper Sam|🖊️ Mine
+PASS Harry receives Sam's mission
+PASS Harry: approval +20 with verification code
+PASS Harry has his own points (20), Sam keeps hers (15)
+PASS Harry earns his own XP/level/badges (First Steps + Sweet Surprise for Harry only)
+PASS badge state identical on both phones
+PASS Harry badge total (47 for Harry) — 4 / 47
+PASS Sam badge total (46 for Sam) — 5 / 46
+PASS Sam can see Harry's badges (read-only tab) — 4 / 47
+PASS no sync warning so far
+PASS missions bar: 1 vs 1 -> dead heat, same on both phones — Dead heat! 🤝 Perfectly matched
+PASS romance bar: Harry 20 vs Sam 15 -> "Harry is winning at romance 💕" — Harry is winning at romance 💕
+PASS seesaw leans toward Harry (left end lower) on both phones — 10.0
+PASS missions bar: Sam 3 vs Harry 1 -> "Sam is winning 🏆" — Sam is winning 🏆
+PASS romance bar: Sam 65 vs Harry 20 -> "Sam is winning at romance 💕" — Sam is winning at romance 💕 / Harry 20 pts (1) · Sam 65 pts (2) · this week
+PASS romance sub-label shows counts — Harry 20 pts (1) · Sam 65 pts (2) · this week
+PASS seesaw leans toward Sam (right end lower) on both phones — -36.8
+PASS non-romantic mission (Hot Chocolate Bar) is not counted as romance
+PASS period selector: week/month exclude the back-dated one, all-time includes it — {"week":[[1,3],[20,65]],"month":[[1,3],[20,65]],"all":[[1,4],[20,75]]}
+PASS period selector results identical on both phones — [{"week":[[1,3],[20,65]],"month":[[1,3],[20,65]],"all":[[1,4],[20,75]]},{"week":[[1,3],[20,65]],"month":[[1,3],[20,65]],"all":[[1,4],[20,75]]}]
+PASS selected period is highlighted
+PASS Harry's own shop: 29 rewards (his set)
+PASS Harry's shop has lie-in, game night, takeaway, back rub, gadget hour
+PASS Sam's own shop: 31 rewards (her set)
+PASS Sam sees Harry's shop (29) to deliver
+PASS Harry spends his own points (120 -> 80) — 80
+PASS Sam's points untouched by Harry's redemption — 85
+PASS Sam is told Harry redeemed a reward
+PASS Harry's balance matches on Sam's phone (80)
+PASS Sam can mark Harry's reward as delivered
+PASS Sam sees "send updated menu" banner
+PASS Harry's shop now shows Sam's custom reward (30)
+PASS Sam's shop now has Harry's custom reward (32)
+PASS custom reward sync did not wipe the other direction
+PASS custom mission form has Romantic + no Spicy category while off
+PASS custom mission reaches Harry
+PASS Harry sees "Mark complete" for Sam's trust-mode mission
+PASS trust: Harry gets points instantly (+10) — 90
+PASS Sam is told (auto-approved) and tallies match
+PASS trust-mode badge for Harry
+PASS spicy OFF by default on both phones
+PASS no spicy library/rewards/badges while off
+PASS spicy badges hidden (Heating Up / Fire Starter not shown)
+PASS Spicy toggle exists, unchecked
+PASS consent dialog: 18+, consenting adults, pass anytime, pregnancy note
+PASS cannot enable without ticking the confirm box
+PASS Harry enables spicy after confirming
+PASS Harry now sees Spicy category
+PASS 27 spicy missions for Sam (25+) — 27
+PASS spicy missions are flirty, not graphic (spot check)
+PASS assign sheet warns it arrives blurred, can pass, suits how she feels
+PASS share text does not reveal the spicy mission title — 🌶️ A little something for you… (optional, you can always pass) Tap to open:
+PASS Sam (spicy off): arrives hidden with Accept / Pass, title not exposed — 🌶️ New mission from Harry! 🌶️ 🌶️ Hidden spicy mission  Turn on 18+ Spicy mode in Settings to see it.  🌶️ Spicy 18+ ⭐⭐ Medium ✨ 25 pts  �
+PASS Harry told she passed, no penalty — 🙌 Sam passed on that one  No worries, there is no penalty. Boundaries are great. 💕  🙌 S
+PASS pass carries no penalty (points unchanged, mission closed)
+PASS Accept while spicy is off asks for 18+ consent first
+PASS after consent Sam has spicy on and the mission is revealed
+PASS spicy completion earns points
+PASS spicy completion counts toward the romance meter
+PASS spicy badge "Spark" unlocked for Sam and visible only with spicy on
+PASS Sam badge total grows to 51 with spicy on — 9 / 51
+PASS Sam's shop shows 16 spicy rewards when on (31+16+1 custom) — 48
+PASS Harry's shop shows 16 spicy rewards when on (29+16+1 custom) — 46
+PASS Sam (spicy on): card is blurred until she accepts
+PASS Accept reveals (no longer blurred)
+PASS Sam (spicy on) can send 27 spicy missions to Harry
+PASS Harry receives Sam's spicy mission blurred with Accept/Pass
+PASS Sam turns spicy off: no confirm needed
+PASS with spicy off, spicy titles disappear from lists
+PASS timeline hides spicy entries when off
+PASS spicy badge hidden again when off
+PASS spicy romance points still count in the bar (private)
+PASS help screen mentions optional + pregnancy
+PASS missing a link is detected: warning banner on Sam's home
+PASS tally check table is shown
+PASS after the late link arrives both phones have identical tallies — [[3,7,20,85,130,115,40,0],[3,7,20,85,130,115,40,0]]
+PASS warning can be dismissed
+PASS export structure (v2, both people's data)
+PASS reset returns to onboarding
+PASS import restores everything
+PASS bad backup rejected
+PASS v1.0.0 backup file imports (migrated)
+PASS both phones created different pair ids (worst case)
+PASS crossed first messages still link up (pair converged, approval works) — 🎉 Approved!  Tea Swap  +10 pts  Verification code MQ-PNEU  💌 Harry: Badge: Fir
+PASS after converging, new messages are accepted both ways
+PASS fresh phone opening a link auto-picks the other person (Sam) and shows iOS paste tip
+PASS no horizontal overflow on any screen: Android/Harry
+PASS seesaw fits inside the screen: Android/Harry — {"minL":37.060272216796875,"maxR":389.8663024902344,"iw":412}
+PASS tab bar visible with 5 tabs: Android/Harry — {"bottom":915,"ih":915,"t":5}
+PASS no horizontal overflow on any screen: iPhone/Sam
+PASS seesaw fits inside the screen: iPhone/Sam — {"minL":36.44400405883789,"maxR":371.5616760253906,"iw":393}
+PASS tab bar visible with 5 tabs: iPhone/Sam — {"bottom":852,"ih":852,"t":5}
+PASS no horizontal overflow on any screen: iPhone SE/Harry
+PASS seesaw fits inside the screen: iPhone SE/Harry — {"minL":35.860992431640625,"maxR":354.21966552734375,"iw":375}
+PASS tab bar visible with 5 tabs: iPhone SE/Harry — {"bottom":667,"ih":667,"t":5}
+PASS dark theme applies
+PASS SW controls the page
+PASS offline reload works, data + seesaw intact
+PASS offline: can still create a send link
+PASS no console/page errors (Harry)
+PASS no console/page errors (Sam)
+119/119 passed

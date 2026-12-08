@@ -1,16 +1,25 @@
-/* Mission: Sam — built-in content (missions, rewards, achievements). No personal data. */
+/* Mission: Us — built-in content (missions, rewards, achievements). No personal data. */
 'use strict';
 
 const CATS = {
-  rom:  { name: 'Romance',        emoji: '💕', color: '#ff5c8a' },
-  adv:  { name: 'Adventure',      emoji: '🧭', color: '#ff9f1c' },
-  coz:  { name: 'Cozy',           emoji: '🧸', color: '#c98b5a' },
-  self: { name: 'Self-care',      emoji: '🛁', color: '#3fb8aa' },
-  baby: { name: 'Baby Prep',      emoji: '🍼', color: '#6f9bff' },
-  food: { name: 'Foodie',         emoji: '🍰', color: '#f26a4f' },
-  cre:  { name: 'Creative',       emoji: '🎨', color: '#a66cff' },
-  sil:  { name: 'Silly',          emoji: '🤪', color: '#e8ae00' },
-  fit:  { name: 'Fitness-gentle', emoji: '🧘', color: '#34b97a' },
+  rom:  { name: 'Romance',         emoji: '💕', color: '#ff5c8a' },
+  adv:  { name: 'Adventure',       emoji: '🧭', color: '#ff9f1c' },
+  coz:  { name: 'Cozy',            emoji: '🧸', color: '#c98b5a' },
+  self: { name: 'Self-care',       emoji: '🛁', color: '#3fb8aa' },
+  baby: { name: 'Baby Prep',       emoji: '🍼', color: '#6f9bff' },
+  food: { name: 'Foodie',          emoji: '🍰', color: '#f26a4f' },
+  cre:  { name: 'Creative',        emoji: '🎨', color: '#a66cff' },
+  sil:  { name: 'Silly',           emoji: '🤪', color: '#e8ae00' },
+  fit:  { name: 'Fitness-gentle',  emoji: '🧘', color: '#34b97a' },
+  serv: { name: 'Acts of Service', emoji: '🧰', color: '#4a90d9' },
+  dad:  { name: 'Dad Prep',        emoji: '👨‍🍼', color: '#5b7cfa' },
+  pamp: { name: 'Pamper Sam',      emoji: '💆', color: '#e86bb0' },
+  spicy:{ name: 'Spicy 18+',       emoji: '🌶️', color: '#e5484d' },
+};
+/* which categories each person can be sent (spicy is extra, opt-in) */
+const PACK_CATS = {
+  sam:   ['rom', 'adv', 'coz', 'self', 'baby', 'food', 'cre', 'sil', 'fit'],
+  harry: ['rom', 'serv', 'dad', 'coz', 'adv', 'food', 'sil', 'pamp'],
 };
 
 const DIFFS = {
@@ -30,7 +39,7 @@ const MISSION_SRC = [
 'rom|Say It Out Loud|Tell Harry one thing he did this week that made you feel loved.|1|r',
 'rom|Couple Selfie|Take a cute selfie together and make it your lock screen for a week.|1',
 'rom|Question Game|Ask each other 10 "get to know you" questions over a hot drink.|2|r',
-'rom|Stargazing Cuddle|Wrap up warm and look at the stars (or the moon) together for 10 minutes.|2',
+'rom|Stargazing Cuddle|Wrap up warm and look at the stars (or the moon) together for 10 minutes.|2|m',
 'rom|Playlist of Us|Build a 10-song playlist that tells the story of the two of you, then share it.|2',
 'rom|Date Night In|Plan a candlelit date night at home. You pick the theme, the food and the film.|3',
 'rom|First Date Redo|Recreate your first date (the food, the outfit, the questions) as best you can.|3',
@@ -40,20 +49,20 @@ const MISSION_SRC = [
 'adv|New Café Quest|Try a café neither of you has been to before. Rate the hot chocolate out of 10.|1|r',
 'adv|Mystery Drive|Let Harry drive somewhere you have never been. You choose the snack stop.|2',
 'adv|Local Tourist|Visit a Vancouver spot you have never been to, and take one photo to prove it.|2',
-'adv|Sunset Spot|Catch a sunset somewhere beautiful (blanket and flask optional).|2|r',
+'adv|Sunset Spot|Catch a sunset somewhere beautiful (blanket and flask optional).|2|rm',
 'adv|Picnic Date|Picnic outdoors if the weather is kind. A blanket on the living room floor also counts.|2',
 'adv|Hidden Gem Walk|Find a street, park or trail you have never walked and explore it together.|2',
 'adv|Photo Safari|Take 10 photos of the most interesting things in your neighbourhood.|2',
 'adv|Farmers Market Find|Browse a local market and pick one thing neither of you has tried.|2',
-'adv|Festive Lights Tour|Go and see Christmas lights near you. Bonus: rate the best house.|2',
-'adv|Scenic Lookout|Head to a view that makes you say "wow". Sit a while and soak it up.|2',
-'adv|Dream Trip Planning|Pick a dream destination together and sketch a rough 5-day itinerary.|3',
-'adv|Babymoon Day Out|Plan and enjoy a mini "babymoon" day: somewhere calm, comfy and just for the two of you.|4',
+'adv|Festive Lights Tour|Go and see Christmas lights near you. Bonus: rate the best house.|2|m',
+'adv|Scenic Lookout|Head to a view that makes you say "wow". Sit a while and soak it up.|2|m',
+'adv|Dream Trip Planning|Pick a dream destination together and sketch a rough 5-day itinerary.|3|m',
+'adv|Babymoon Day Out|Plan and enjoy a mini "babymoon" day: somewhere calm, comfy and just for the two of you.|4|m',
 'adv|Say Yes Day|For 4 hours you both say yes to each other\'s (reasonable!) spontaneous ideas.|4',
 // ---- Cozy
 'coz|Hot Chocolate Bar|Set up a hot chocolate station with at least three toppings.|1|r',
-'coz|Cuddle Session|20 minutes of pure cuddling. No phones, no TV.|1|r',
-'coz|Candlelit Reading Hour|Read side by side for an hour with a candle and a blanket.|1',
+'coz|Cuddle Session|20 minutes of pure cuddling. No phones, no TV.|1|rm',
+'coz|Candlelit Reading Hour|Read side by side for an hour with a candle and a blanket.|1|m',
 'coz|Cosy Playlist|Make a "rainy day at home" playlist and play it all evening.|1',
 'coz|Tea Swap|Make each other the perfect hot drink, exactly how the other likes it.|1|r',
 'coz|Read Aloud|Read a chapter of a book out loud, to Harry or to the bump.|1|r',
@@ -62,7 +71,7 @@ const MISSION_SRC = [
 'coz|Puzzle Time|Work on a jigsaw together for at least 30 minutes.|2',
 'coz|Pyjama Day|A full day in pyjamas. Zero guilt allowed.|2',
 'coz|Movie Marathon|Pick a cosy film trilogy (or three favourites) and watch them back-to-back with snacks.|3',
-'coz|Lazy Sunday Nap|A proper afternoon nap together, curtains drawn.|2',
+'coz|Lazy Sunday Nap|A proper afternoon nap together, curtains drawn.|2|m',
 // ---- Self-care
 'self|Water Challenge|Drink 8 glasses of water today. Tick them off as you go.|1|r',
 'self|Early Night|Be in bed with the lights out by 9:30pm.|1|r',
@@ -102,20 +111,20 @@ const MISSION_SRC = [
 'food|Snack Board|Build a snack board with at least five different things.|1|r',
 'food|Smoothie Showdown|Each make a smoothie. Harry judges, then secretly loves both.|1',
 'food|Cuppa Queen|Make Harry a proper cup of tea, exactly how he likes it.|1|r',
-'food|Breakfast Surprise|Make breakfast for Harry before he asks (or have it ready when he wakes).|2',
+'food|Breakfast Surprise|Make breakfast for Harry before he asks (or have it ready when he wakes).|2|m',
 'food|Cook Together|Pick a recipe and cook it side by side. Taste as you go.|2|r',
 'food|Takeaway Taste Test|Try a new takeaway place and score it together.|2',
 'food|Pancake Stack|Make a ridiculous stack of pancakes with at least three toppings.|2',
 'food|Cookie Bake|Bake a batch of cookies and share them with someone sweet.|2',
 'food|Sunday Roast|Cook (or plan) a proper Sunday roast with all the trimmings.|3',
 'food|Homemade Pizza Night|Make pizzas from scratch, each with your own toppings.|3',
-'food|Menu Night|Design a 3-course menu and serve it with candles on the table.|3',
-'food|Grand Feast|Cook a full three-course dinner for the two of you, with proper table setting.|4',
+'food|Menu Night|Design a 3-course menu and serve it with candles on the table.|3|m',
+'food|Grand Feast|Cook a full three-course dinner for the two of you, with proper table setting.|4|m',
 // ---- Creative
-'cre|Song Dedication|Pick a song that is "us" and send it to Harry with a short message.|1',
+'cre|Song Dedication|Pick a song that is "us" and send it to Harry with a short message.|1|m',
 'cre|Draw Each Other|Five-minute portraits of each other. No erasing, no judging.|2',
 'cre|Scrapbook Page|Make one scrapbook page about a favourite memory.|2',
-'cre|Poem For Harry|Write a short poem about Harry. Rhymes optional, feelings mandatory.|2',
+'cre|Poem For Harry|Write a short poem about Harry. Rhymes optional, feelings mandatory.|2|m',
 'cre|Handmade Card|Make a handmade card for someone you love.|2',
 'cre|Video Message|Record a one-minute video message for the baby to watch one day.|2',
 'cre|Couple Bucket List|Write a bucket list of 20 things to do together.|2',
@@ -128,7 +137,7 @@ const MISSION_SRC = [
 // ---- Silly
 'sil|Dad Joke Duel|Trade dad jokes until someone groans. Loser makes the tea.|1|r',
 'sil|Funny Voices Dinner|Talk in an accent of your choice all the way through dinner.|1',
-'sil|Secret Handshake|Invent a secret handshake or code word that only you two know.|1',
+'sil|Secret Handshake|Invent a secret handshake or code word that only you two know.|1|m',
 'sil|Silly Selfie Series|Take five increasingly silly selfies with Harry.|1|r',
 'sil|Plushie Hide-and-Seek|Hide a plushie somewhere in Harry\'s day (bag, coat pocket, sock drawer).|1',
 'sil|Weather Reporter|Deliver tomorrow\'s forecast in a dramatic news-reporter voice.|1|r',
@@ -144,7 +153,7 @@ const MISSION_SRC = [
 'fit|Birthing Ball Bounce|Ten minutes on the birthing ball with some gentle hip circles.|1|r',
 'fit|Dance Break|One song. Dance however you like in the living room.|1|r',
 'fit|Breathing Practice|Five minutes of slow, deep breathing practice.|1|r',
-'fit|Evening Stroll Together|A quiet walk with Harry after dinner.|1|r',
+'fit|Evening Stroll Together|A quiet walk with Harry after dinner.|1|rm',
 'fit|Shoulder Roll Hour|Do shoulder rolls and neck stretches once an hour for a morning.|1',
 'fit|Foot Stretch & Roll|Roll your feet over a ball and stretch your calves. Aaah.|1',
 'fit|Prenatal Yoga Flow|A short, doctor-approved prenatal yoga video or flow.|2|r',
@@ -153,13 +162,177 @@ const MISSION_SRC = [
 'fit|Gentle Swim|If your doctor approves, an easy float or swim to relax your body.|3',
 ];
 
-const MISSIONS = MISSION_SRC.map((line, i) => {
-  const [cat, title, desc, diff, rep] = line.split('|');
-  const d = +diff;
-  return { id: 'm' + String(i + 1).padStart(3, '0'), cat, title, desc, diff: d, pts: DIFFS[d].pts, rep: rep === 'r' };
-});
 
-/* Default rewards: id, emoji, title, cost, desc */
+/* Missions Sam can send to Harry. cat|title|desc|difficulty|flags (r = repeatable, m = romantic) */
+const HARRY_SRC = [
+// ---- Romance
+'rom|Windscreen Love Note|Leave a handwritten love note in the Maverick for Sam to find.|1|rm',
+'rom|Say It Three Ways|Tell Sam you love her three different ways today: words, a note, a gesture.|1|rm',
+'rom|Compliment Shower|Give Sam three genuine compliments before bedtime.|1|rm',
+'rom|Kitchen Slow Dance|One whole song, slow dancing with Sam in the kitchen. Bump included.|1|rm',
+'rom|Memory Message|Text Sam your favourite memory of the two of you, in loving detail.|1|rm',
+'rom|Playlist For Sam|Make a 10-song playlist that is "us" and play it on your next drive.|2|m',
+'rom|Stargazing Cuddle|Bundle up and look at the stars together for 10 minutes.|2|m',
+'rom|Flowers For No Reason|Bring Sam flowers "just because" and write the card yourself.|2|m',
+'rom|Framed Memory|Print a favourite photo of the two of you and frame it for her.|2|m',
+'rom|Date Night Planner|Plan a date night at home: you choose food, film and setting, zero stress for Sam.|3|m',
+'rom|First Date Redux|Recreate your first date as closely as you can.|3|m',
+'rom|Love Letter|Write Sam a full page about what you love about her and what you are excited for as a family.|3|m',
+'rom|Surprise Outing|Plan a surprise outing sized to how Sam is feeling, and reveal it with a note.|3|m',
+// ---- Acts of Service
+'serv|Dish Duty Hero|Do all the dishes without being asked and wipe down the counters.|1|r',
+'serv|Bin Boss|Take out the bins and recycling before anyone mentions them.|1|r',
+'serv|Bed Made, Spirits High|Make the bed with proper hospital corners.|1|r',
+'serv|Tidy Sweep|A 10-minute tidy sweep of the whole home.|1|r',
+'serv|Power Up|Fill the tank and charge the power banks so you are ready for anything.|1|r',
+'serv|Errand Run|Take care of the errand on Sam\'s list today.|1|r',
+'serv|Laundry Legend|Wash, dry, fold and put away a full load.|2|r',
+'serv|Fill The Fridge|Do a grocery run, and include Sam\'s cravings list.|2|r',
+'serv|Bathroom Blitz|Clean the bathroom until it sparkles.|2',
+'serv|Car Care|Wash and vacuum the Maverick, inside and out.|2',
+'serv|Admin Angel|Handle one boring admin task (bill, form, booking) that has been lingering.|2',
+'serv|Drawer Declutter|Sort out one drawer or shelf that has been bugging Sam.|2',
+'serv|Meal Prep Hero|Prep lunches or dinners for the next three days.|3',
+'serv|Fix-It Friday|Fix the thing around the home that has been broken for ages.|3',
+'serv|Chore Takeover|Take over Sam\'s least favourite chore for a whole week.|4',
+// ---- Dad Prep
+'dad|Sing To The Bump|Sing or talk to the bump for five minutes.|1|r',
+'dad|Diaper Drill|Practise changing a diaper on a teddy. Time yourself.|1|r',
+'dad|Midwife Questions|Write down five questions for the next appointment.|1',
+'dad|Swaddle Master|Learn to swaddle and practise until it is snug but safe.|2',
+'dad|Hospital Route Rehearsal|Drive the hospital route and time it, off-peak and at rush hour.|2',
+'dad|Bottle Station|Set up the bottle washing and sterilising area.|2',
+'dad|Baby-Proof Walkthrough|Walk through the home and list hazards to fix before crawling begins.|2',
+'dad|Pack Your Own Bag|Pack your hospital bag: charger, snacks, spare clothes, playlist.|2',
+'dad|Lullaby Library|Learn two lullabies by heart.|2',
+'dad|Newborn Sleep Study|Read up on newborn sleep and share three tips with Sam.|2',
+'dad|Car Seat Know-How|Practise fitting the car seat and releasing it one-handed.|3',
+'dad|Night-Shift Plan|Plan the night-feed rota: snacks, station, alarms, who does what.|3',
+'dad|First Aid Basics|Watch a basic infant first aid and CPR video together.|3',
+'dad|Birth Partner Briefing|Read through the birth plan with Sam and learn your role.|3',
+'dad|Newborn Readiness Audit|Go through the whole checklist (bag, car seat, meals, contacts, nursery) and tick it all off.|4',
+// ---- Cozy
+'coz|Tea Round Hero|Make Sam a hot drink every time you make one for yourself today.|1|r',
+'coz|Hot Chocolate Bar|Set up a hot chocolate station with three toppings.|1|r',
+'coz|Read Aloud|Read a chapter out loud to Sam or to the bump.|1|r',
+'coz|Candle & Blanket Evening|Dim the lights, light a candle and get Sam settled with blankets.|1|m',
+'coz|Board Game Night|Play a board or card game. Loser makes the next brew.|2|r',
+'coz|Movie Night, Her Pick|Sam picks the film, you bring the snacks and the blankets.|2|m',
+'coz|Blanket Fort Builder|Build a fort big enough for two and spend the evening in it.|2',
+'coz|Sunday Nap Together|A proper afternoon nap together, curtains drawn.|2|m',
+'coz|Pyjama Day|A whole day in pyjamas with zero guilt.|2',
+// ---- Adventure
+'adv|New Café Quest|Try a café you have never tried and score the hot chocolate out of 10.|1|r',
+'adv|Local Tourist|Visit a Vancouver spot you have never been to and take a photo to prove it.|2',
+'adv|Sunset Spot|Catch a sunset somewhere beautiful together.|2|rm',
+'adv|Photo Safari|Take 10 photos of the coolest things in your neighbourhood.|2',
+'adv|Festive Lights Tour|Go and see the Christmas lights near you.|2|m',
+'adv|Scenic Lookout|Head to a view that makes you both say "wow".|2|m',
+'adv|Dream Trip Planning|Pick a dream destination together and sketch a 5-day itinerary.|3|m',
+'adv|Babymoon Day Out|Plan a calm, comfy mini babymoon day just for the two of you.|4|m',
+// ---- Foodie
+'food|Dessert Run|Fetch Sam\'s dessert of choice, whatever the weather.|1|r',
+'food|Craving Courier|Deliver the craving of the day, no questions asked.|1|r',
+'food|Snack Board|Build a snack board with at least five different things.|1|r',
+'food|Breakfast In Bed|Make breakfast and serve it in bed, tray included.|2|m',
+'food|Takeaway Taste Test|Try a new takeaway place and score it together.|2',
+'food|Pancake Stack|Make a ridiculous pancake stack with three toppings.|2',
+'food|Cook Her Favourite|Cook Sam\'s favourite dinner from scratch, and clean up.|3',
+'food|Homemade Pizza Night|Make pizzas from scratch, each with your own toppings.|3',
+'food|Three-Course Dinner|Cook a three-course dinner with candles and a proper table.|4|m',
+// ---- Silly
+'sil|Dad Joke Training|Collect ten dad jokes for the baby and perform them for Sam.|1|r',
+'sil|Dad Joke Duel|Trade dad jokes until someone groans. Loser makes the tea.|1|r',
+'sil|Funny Voices Dinner|Talk in an accent of your choice all through dinner.|1',
+'sil|Bump Voice-Over|Narrate the bump\'s thoughts in a dramatic voice.|1|r',
+'sil|Weather Reporter|Deliver tomorrow\'s forecast like a TV news presenter.|1|r',
+'sil|Silly Selfie Series|Take five increasingly silly selfies with Sam.|1|r',
+'sil|Dad Dance Routine|Learn a ridiculous dance and perform it for Sam.|2',
+'sil|Lip Sync Battle|Pick a song each and lip-sync like you mean it.|2',
+'sil|Charades Night|Play charades with films, songs or baby names.|2|r',
+'sil|Awards Ceremony|Host an at-home awards ceremony with homemade trophies and speeches.|4',
+// ---- Pamper Sam
+'pamp|Warm Her Side|Warm up the bed or the sofa blanket before Sam gets in.|1|r',
+'pamp|Pillow Fortress|Arrange the pillows so Sam is perfectly supported and comfy.|1|r',
+'pamp|Hair Brushing|Gently brush or style Sam\'s hair while she relaxes.|1|m',
+'pamp|Foot Rub Hero|A proper 15-minute foot rub, no phone allowed.|1|rm',
+'pamp|Back Rub|Twenty minutes of gentle back and shoulder massage, the way she likes it.|2|rm',
+'pamp|Nap Guard|Guard Sam\'s nap for two hours. Nobody disturbs the queen.|2|r',
+'pamp|Candlelit Bath Run|Run a warm bath with candles and her favourite playlist.|2|m',
+'pamp|Treat Delivery|Surprise Sam with her favourite treat at an unexpected moment.|2',
+'pamp|Pamper Kit|Put together a little pamper box of goodies she will love.|2',
+'pamp|Lie-In For Sam|Take the whole morning shift so Sam can sleep in.|3',
+'pamp|Home Spa Day|Run a full at-home spa day with bath, snacks, massage and a fluffy robe.|4|m',
+];
+
+/* Spicy 🌶️ missions (18+, opt-in, flirty and suggestive only). title|desc|difficulty|flags */
+const SPICY_SAM_SRC = [
+'Slow Dance, Barely Dressed|Put on a slow song and dance close with Harry in just your underwear. Candles optional.|2|m',
+'Oil Massage Swap|Trade slow massages with warm oil. Take your time and keep it comfy for the bump.|3|m',
+'Surprise Me Tonight|Play the kiss game: take turns choosing where the next kiss lands. You go first.|2|m',
+'Lingerie Reveal|Treat Harry to a little reveal of something that makes you feel gorgeous.|3|m',
+'Cheeky Photo|Send Harry a cheeky photo that is just for his eyes. Keep it private.|2|m',
+'A Night Of Your Choosing|You decide how tonight goes. Harry follows your lead, no questions asked.|4|m',
+'Whisper Challenge|Whisper three things you find irresistible about Harry in his ear.|1|rm',
+'Flirty Text Thread|Send Harry one flirty text an hour all afternoon.|2|m',
+'Candlelit Shower For Two|Share a warm, candlelit shower with Harry and take it slow.|3|m',
+'Strip Tease, Lite|A playful little show: music, a chair, lots of teasing and lots of giggling.|3|m',
+'Cheeky Coupons|Make three "cheeky coupons" for Harry to redeem whenever he likes.|2|m',
+'Blindfold Taste Test|Blindfold Harry and feed him sweet treats, one by one.|2|m',
+'Bubble Bath For Two|Squeeze into a warm bubble bath together with bubbles and music.|2|m',
+'Bedroom Playlist|Build a 10-song playlist for a very particular mood, and play it tonight.|1|m',
+'Stranger At The Bar|Pretend you just met at a bar. He buys you a mocktail. Flirt shamelessly.|2|m',
+'Dress Code Date Night|Dress up like it is the first date and flirt like it too.|2|m',
+'Ten Minutes Of Kissing|Ten whole minutes of slow kissing. No hurry, no phones.|1|rm',
+'Wake-Up Kisses|Wake Harry with a trail of kisses and a whispered "good morning, handsome".|1|rm',
+'Tease Text|Describe tonight\'s outfit without telling him exactly what it is.|1|m',
+'Truth Or Dare, Date Edition|Play truth or dare with flirty rules. Anyone can pass any time.|2|m',
+'Strip Cards, Gentle Edition|A card game where losing a hand means losing a sock, then more if you dare.|3|m',
+'Bedroom Reset|Fresh sheets, low lights and a playlist. Set the mood for the night.|2|m',
+'Lipstick Kiss Note|Leave a kiss-mark note somewhere only Harry will find it.|1|m',
+'Photo Booth Flirt|Take a four-shot photo strip together that starts sweet and ends cheeky.|2|m',
+'Compliment His Body|Give Harry ten flirty compliments about his body, in detail.|1|rm',
+'Slow Hands|Run your hands slowly through his hair or down his back for ten minutes, no talking.|2|m',
+'Heartbeat Game|Lie close and listen to each other\'s heartbeat for five quiet minutes.|1|m',
+];
+const SPICY_HARRY_SRC = [
+'Slow Dance, Barely Dressed|Put on a slow song and dance close with Sam in just your boxers. Candles optional.|2|m',
+'Oil Massage|Give Sam a slow, warm oil massage and let her guide you. Keep her comfy at all times.|3|m',
+'Surprise Me Tonight|Play the kiss game: take turns choosing where the next kiss lands. She goes first.|2|m',
+'Suit Up|Put on the outfit Sam likes best and make a grand entrance.|2|m',
+'Cheeky Photo|Send Sam a cheeky photo that is just for her eyes. Keep it private.|2|m',
+'A Night Of Her Choosing|Sam decides how tonight goes. You follow her lead, no questions asked.|4|m',
+'Whisper Challenge|Whisper three things you find irresistible about Sam in her ear.|1|rm',
+'Flirty Text Thread|Send Sam one flirty text an hour all afternoon.|2|m',
+'Candlelit Shower For Two|Share a warm, candlelit shower with Sam and take it slow.|3|m',
+'Shirtless Chef|Cook dinner in nothing but an apron and swagger. Sam judges.|3|m',
+'Cheeky Coupons|Make three "cheeky coupons" for Sam to redeem whenever she likes.|2|m',
+'Blindfold Dessert|Blindfold Sam and feed her dessert, one spoonful at a time.|2|m',
+'Bubble Bath For Two|Run a warm bubble bath for two with bubbles and music.|2|m',
+'Bedroom Playlist|Build a 10-song playlist for a very particular mood, and play it tonight.|1|m',
+'Stranger At The Bar|Pretend you just met at a bar. Buy her a mocktail. Flirt shamelessly.|2|m',
+'Dress Code Date Night|Dress up like it is the first date and flirt like it too.|2|m',
+'Ten Minutes Of Kissing|Ten whole minutes of slow kissing. No hurry, no phones.|1|rm',
+'Wake-Up Kisses|Wake Sam with a trail of kisses and a whispered "good morning, gorgeous".|1|rm',
+'Tease Text|Describe what you plan to do tonight, without giving everything away.|1|m',
+'Truth Or Dare, Date Edition|Play truth or dare with flirty rules. Anyone can pass any time.|2|m',
+'Strip Cards, Gentle Edition|A card game where losing a hand means losing a sock, then more if you dare.|3|m',
+'Bedroom Reset|Fresh sheets, low lights and a playlist. Set the mood for the night.|2|m',
+'Hair Wash & Scalp Rub|Wash Sam\'s hair slowly and give her a long, dreamy scalp massage.|2|m',
+'Photo Booth Flirt|Take a four-shot photo strip together that starts sweet and ends cheeky.|2|m',
+'Compliment Her Body|Give Sam ten flirty compliments about her body, in detail. Mean every one.|1|rm',
+'Slow Hands|Run your hands slowly through her hair or down her back for ten minutes, no talking.|2|m',
+'Heartbeat Game|Lie close and listen to each other\'s heartbeat for five quiet minutes.|1|m',
+];
+
+function parseMissions(lines, forWho, prefix, spicy) {
+  return lines.map((line, i) => {
+    const p = line.split('|'); let cat, title, desc, diff, flags;
+    if (spicy) { cat = 'spicy'; [title, desc, diff, flags] = p; } else { [cat, title, desc, diff, flags] = p; }
+    const d = +diff; flags = flags || '';
+    return { id: prefix + String(i + 1).padStart(3, '0'), cat, title, desc, diff: d, pts: DIFFS[d].pts, rep: flags.includes('r'), rm: cat === 'rom' || cat === 'spicy' || flags.includes('m'), for: forWho };
+  });
+}
 const REWARD_SRC = [
 '🫖|Tea in Bed|Harry brings you a hot drink in bed, just the way you like it.|20',
 '🍫|Hot Chocolate Delivered|A big mug, whipped cream and marshmallows. On the sofa, on request.|25',
@@ -194,64 +367,174 @@ const REWARD_SRC = [
 '💅|Spa Day|A spa day: massage, treatments or at-home pampering. Harry sorts it all.|400',
 ];
 
-const REWARDS = REWARD_SRC.map((line, i) => {
-  const [emoji, title, desc, cost] = line.split('|');
-  return { id: 'r' + String(i + 1).padStart(3, '0'), emoji, title, desc, cost: +cost };
-});
+const MISSIONS_SAM = parseMissions(MISSION_SRC, 'sam', 'm', false);        // missions Harry can send to Sam
+const MISSIONS_HARRY = parseMissions(HARRY_SRC, 'harry', 'mh', false);     // missions Sam can send to Harry
+const SPICY_SAM = parseMissions(SPICY_SAM_SRC, 'sam', 'ms', true);
+const SPICY_HARRY = parseMissions(SPICY_HARRY_SRC, 'harry', 'mx', true);
+const MISSIONS = MISSIONS_SAM.concat(MISSIONS_HARRY, SPICY_SAM, SPICY_HARRY);
 
-const LEVEL_TITLES = ['Rookie Sweetheart','Mission Cadet','Cuddle Scout','Snack Strategist','Romance Ranger','Cozy Captain','Adventure Ace','Nesting Knight','Queen of Quests','Legend of Love','Supreme Sweetheart','Mission Master'];
+function parseRewards(lines, forWho, prefix, spicy) {
+  return lines.map((line, i) => {
+    const [emoji, title, desc, cost] = line.split('|');
+    return { id: prefix + String(i + 1).padStart(3, '0'), emoji, title, desc, cost: +cost, for: forWho, spicy: !!spicy };
+  });
+}
 
-/* Achievements: id, emoji, name, description, [stat key, goal] */
-const ACH_SRC = [
-// volume
-'🌱|First Steps|Complete your first mission.|done|1',
-'🖐️|High Five|Complete 5 missions.|done|5',
-'🔟|Double Digits|Complete 10 missions.|done|10',
-'🏅|Quarter Century|Complete 25 missions.|done|25',
-'🥈|Half Century|Complete 50 missions.|done|50',
-'🏆|Centurion|Complete 100 missions.|done|100',
-// streaks
-'🔥|On a Roll|Reach a 3-day mission streak.|streak|3',
-'⚡|Week of Wonder|Reach a 7-day mission streak.|streak|7',
-'🌟|Fortnight of Fun|Reach a 14-day mission streak.|streak|14',
-'👑|Unstoppable|Reach a 30-day mission streak.|streak|30',
-// categories
-'💞|Hopeless Romantic|Complete 5 Romance missions.|c_rom|5',
-'🗺️|Intrepid Explorer|Complete 5 Adventure missions.|c_adv|5',
-'🧣|Cozy Champion|Complete 5 Cozy missions.|c_coz|5',
-'🌸|Zen Master|Complete 5 Self-care missions.|c_self|5',
-'👶|Nesting Pro|Complete 5 Baby Prep missions.|c_baby|5',
-'🍕|Foodie Fan|Complete 5 Foodie missions.|c_food|5',
-'🖌️|Creative Spark|Complete 5 Creative missions.|c_cre|5',
-'🤡|Class Clown|Complete 5 Silly missions.|c_sil|5',
-'🌿|Gentle Mover|Complete 5 Fitness-gentle missions.|c_fit|5',
-'🌈|All-Rounder|Complete at least one mission in every category.|cats|9',
-// points & levels
-'💰|Pocket Money|Earn 100 points in total.|earned|100',
-'💎|Point Collector|Earn 500 points in total.|earned|500',
-'🪙|Treasure Hunter|Earn 1,000 points in total.|earned|1000',
-'🏰|Point Palace|Earn 2,500 points in total.|earned|2500',
-'🎖️|Level 5|Reach level 5.|level|5',
-'🚀|Level 10|Reach level 10.|level|10',
-// rewards
-'🎀|First Treat|Redeem your first reward.|redeemed|1',
-'🛍️|Treat Yourself|Redeem 5 rewards.|redeemed|5',
-'💸|Big Spender|Redeem a reward worth 300 points or more.|maxcost|300',
-// special
-'⚔️|Epic Hero|Complete an Epic mission.|epics|1',
-'🐦|Early Bird|Finish a mission before its due date.|early|1',
-'🎯|Triple Threat|Complete 3 missions in a single day.|perday|3',
-'🏖️|Weekend Warrior|Complete a mission on a Saturday or Sunday.|weekend|1',
-'🦉|Night Owl|Claim a mission after 9pm.|night|1',
-'📖|Storyteller|Add a note to 5 of your claims.|notes|5',
-'🔁|Back For More|Complete the same repeatable mission 3 times.|repeats|3',
-'🎁|Sweet Surprise|Receive bonus points from Harry.|bonus|1',
-'🤝|Trust Fall|Self-complete a mission in Trust Mode.|selfdone|1',
-'🧱|Rebuilt|Try again after a "not quite" and nail it.|retry|1',
-'🥇|Mission Master|Unlock 30 other achievements.|achs|30',
+/* Rewards for Harry (Sam delivers) */
+const REWARD_HARRY_SRC = [
+'🫖|Tea Delivered|Sam brings you a proper cuppa, however you like it.|20',
+'🍪|Biscuit Run|Sam fetches the biscuits of your choice. Dunking encouraged.|25',
+'🎶|Car Music Control|You are in charge of the music on the next drive.|25',
+'🎬|Pick The Film|You choose tonight\'s film. No eye-rolling allowed.|30',
+'🛋️|Cuddle Marathon|An hour of cuddles on the sofa, phone-free.|30',
+'📱|Guilt-Free Gadget Hour|One full hour of gadget browsing, zero commentary.|40',
+'🦶|Foot Rub|A 15-minute foot rub from Sam.|40',
+'🍽️|Dishes Dodged|Sam does all the dishes today.|40',
+'🎩|Silly Hat Day|Sam wears a silly hat of your choosing for a whole day.|45',
+'🧾|Skip-A-Chore Voucher|Skip any one chore, no questions asked.|50',
+'🍨|Dessert Of Choice|Sam gets you the dessert of your choice.|50',
+'🥽|VR Hour|One uninterrupted hour in the Quest 3. Sam guards the door.|60',
+'🥞|Breakfast Made|Sam makes breakfast and serves it with a smile.|60',
+'💆|Back Rub|A proper 20-minute back and shoulder rub.|60',
+'🚙|Sunday Drive|A relaxed drive in the Maverick on your playlist, snacks included.|70',
+'🏟️|Full Game Pass|Watch a whole game with snacks and no interruptions.|80',
+'🥡|Pick The Takeaway|Your choice of takeaway tonight, Sam pays.|80',
+'😴|Nap Guard Duty|Sam guards your nap for two hours.|80',
+'🍝|Sam Cooks Your Favourite|Sam cooks your favourite dinner, and cleans up.|100',
+'🎮|Game Night, Uninterrupted|Three hours of gaming with no chores and no questions.|100',
+'🛌|Lie-In Pass|Sam takes the morning shift so you can sleep in.|120',
+'🍻|Pub Night|Two hours out with friends, no guilt, no clock-watching.|150',
+'🌅|Weekend Morning Off|A whole weekend morning to yourself.|150',
+'🧹|Chore-Free Day|Sam does every chore for one whole day.|200',
+'🛠️|Gadget Budget Pass|A small gadget (under $30) with no questions asked.|200',
+'🥂|Weekend Brunch Out|Brunch wherever you choose. Sam pays.|250',
+'🧞|Wish Granted|One reasonable wish, granted by Sam.|250',
+'🌹|Date Night Out|Sam plans and pays for a proper date night out.|300',
+'🌙|Night Shift Hero|Sam covers all the night duties tonight. You sleep.|350',
 ];
 
-const ACHIEVEMENTS = ACH_SRC.map((line, i) => {
-  const [emoji, name, desc, stat, goal] = line.split('|');
-  return { id: 'a' + String(i + 1).padStart(2, '0'), emoji, name, desc, stat, goal: +goal };
+/* Spicy 🌶️ rewards (18+, opt-in) */
+const SPICY_REWARD_SAM_SRC = [
+'🔥|Kiss Marathon|Harry kisses you slowly and thoroughly. No time limit.|40',
+'🕯️|Candlelit Slow Dance|A slow dance in the living room, low lights, barely a care.|50',
+'💋|Surprise Kiss Attack|Harry ambushes you with kisses at an unexpected moment.|50',
+'🎙️|Flirty Voice Message|Harry sends you a voice note that is dripping with charm.|60',
+'📸|Cheeky Photo From Harry|A cheeky photo from Harry, for your eyes only.|70',
+'🛁|Bubble Bath For Two|Harry runs a warm bath, adds bubbles and joins you.|90',
+'💆‍♀️|Slow Oil Massage|A long, slow massage with warm oil. Comfy bump positions only.|120',
+'🚿|Candlelit Shower Together|A warm, slow shower for two by candlelight.|120',
+'🍳|Shirtless Breakfast|Harry serves breakfast in bed, wearing very little.|120',
+'🎭|Harry Strip Tease, Lite|A playful, giggly show from Harry.|150',
+'🧖|Hair Wash & Scalp Massage|A dreamy hair wash and scalp rub that lasts forever.|150',
+'🎟️|Cheeky Coupon|One cheeky coupon, redeemed whenever you like.|200',
+'🥂|Tease All Evening|Harry flirts shamelessly all evening, with zero pressure.|200',
+'🌃|Surprise Me Tonight|Harry plans a flirty surprise evening. You just show up.|250',
+'🛏️|A Night Of Your Choosing|You decide how the night goes. Harry follows your lead.|350',
+'🏨|Romantic Night Away|A cosy night away at a hotel of your choice. Harry pays.|500',
+];
+const SPICY_REWARD_HARRY_SRC = [
+'🔥|Kiss Marathon|Sam kisses you slowly and thoroughly. No time limit.|40',
+'🕯️|Candlelit Slow Dance|A slow dance in the living room, low lights, barely a care.|50',
+'💋|Surprise Kiss Attack|Sam ambushes you with kisses at an unexpected moment.|50',
+'🎙️|Flirty Voice Message|Sam sends you a voice note that is dripping with charm.|60',
+'📸|Cheeky Photo From Sam|A cheeky photo from Sam, for your eyes only.|70',
+'🛁|Bubble Bath For Two|Sam runs a warm bath, adds bubbles and joins you.|90',
+'💆‍♂️|Slow Oil Massage|A long, slow massage with warm oil.|120',
+'🚿|Candlelit Shower Together|A warm, slow shower for two by candlelight.|120',
+'👗|Lingerie Reveal|A little reveal of something Sam feels gorgeous in.|150',
+'💃|Sam Strip Tease, Lite|A playful, giggly show from Sam.|150',
+'🧖|Hair Wash & Scalp Massage|Sam gives you a hair wash and a dreamy scalp rub.|150',
+'🎟️|Cheeky Coupon|One cheeky coupon, redeemed whenever you like.|200',
+'🥂|Tease All Evening|Sam flirts shamelessly all evening, no pressure.|200',
+'🌃|Surprise Me Tonight|Sam plans a flirty surprise evening. You just show up.|250',
+'🛏️|A Night Of Your Choosing|You decide how the night goes (within how Sam is feeling). Sam goes with it.|350',
+'🏨|Romantic Night Away|A cosy night away at a hotel of your choice. Sam organises it.|500',
+];
+
+const REWARDS_SAM = parseRewards(REWARD_SRC, 'sam', 'r', false);
+const REWARDS_HARRY = parseRewards(REWARD_HARRY_SRC, 'harry', 'hr', false);
+const SPICY_REWARDS_SAM = parseRewards(SPICY_REWARD_SAM_SRC, 'sam', 'xs', true);
+const SPICY_REWARDS_HARRY = parseRewards(SPICY_REWARD_HARRY_SRC, 'harry', 'xh', true);
+const REWARDS = REWARDS_SAM.concat(REWARDS_HARRY, SPICY_REWARDS_SAM, SPICY_REWARDS_HARRY);
+
+const LEVEL_TITLES = ['Rookie Sweetheart','Mission Cadet','Cuddle Scout','Snack Strategist','Romance Ranger','Cozy Captain','Adventure Ace','Nesting Knight','Quest Champion','Legend of Love','Supreme Sweetheart','Mission Master'];
+
+/* Achievements. id|emoji|name|description|stat|goal|who(both/sam/harry)|flag(spicy) */
+const ACH_SRC = [
+// volume
+'a01|🌱|First Steps|Complete your first mission.|done|1',
+'a02|🖐️|High Five|Complete 5 missions.|done|5',
+'a03|🔟|Double Digits|Complete 10 missions.|done|10',
+'a04|🏅|Quarter Century|Complete 25 missions.|done|25',
+'a05|🥈|Half Century|Complete 50 missions.|done|50',
+'a06|🏆|Centurion|Complete 100 missions.|done|100',
+// streaks
+'a07|🔥|On a Roll|Reach a 3-day mission streak.|streak|3',
+'a08|⚡|Week of Wonder|Reach a 7-day mission streak.|streak|7',
+'a09|🌟|Fortnight of Fun|Reach a 14-day mission streak.|streak|14',
+'a10|👑|Unstoppable|Reach a 30-day mission streak.|streak|30',
+// Sam's categories
+'a11|💞|Hopeless Romantic|Complete 5 Romance missions.|c_rom|5|sam',
+'a12|🗺️|Intrepid Explorer|Complete 5 Adventure missions.|c_adv|5|sam',
+'a13|🧣|Cozy Champion|Complete 5 Cozy missions.|c_coz|5|sam',
+'a14|🌸|Zen Master|Complete 5 Self-care missions.|c_self|5|sam',
+'a15|👶|Nesting Pro|Complete 5 Baby Prep missions.|c_baby|5|sam',
+'a16|🍕|Foodie Fan|Complete 5 Foodie missions.|c_food|5|sam',
+'a17|🖌️|Creative Spark|Complete 5 Creative missions.|c_cre|5|sam',
+'a18|🤡|Class Clown|Complete 5 Silly missions.|c_sil|5|sam',
+'a19|🌿|Gentle Mover|Complete 5 Fitness-gentle missions.|c_fit|5|sam',
+'a20|🌈|All-Rounder|Complete at least one mission in every category.|cats|9|sam',
+// points & levels
+'a21|💰|Pocket Money|Earn 100 points in total.|earned|100',
+'a22|💎|Point Collector|Earn 500 points in total.|earned|500',
+'a23|🪙|Treasure Hunter|Earn 1,000 points in total.|earned|1000',
+'a24|🏰|Point Palace|Earn 2,500 points in total.|earned|2500',
+'a25|🎖️|Level 5|Reach level 5.|level|5',
+'a26|🚀|Level 10|Reach level 10.|level|10',
+// rewards
+'a27|🎀|First Treat|Redeem your first reward.|redeemed|1',
+'a28|🛍️|Treat Yourself|Redeem 5 rewards.|redeemed|5',
+'a29|💸|Big Spender|Redeem a reward worth 300 points or more.|maxcost|300',
+// special
+'a30|⚔️|Epic Hero|Complete an Epic mission.|epics|1',
+'a31|🐦|Early Bird|Finish a mission before its due date.|early|1',
+'a32|🎯|Triple Threat|Complete 3 missions in a single day.|perday|3',
+'a33|🏖️|Weekend Warrior|Complete a mission on a Saturday or Sunday.|weekend|1',
+'a34|🦉|Night Owl|Claim a mission after 9pm.|night|1',
+'a35|📖|Storyteller|Add a note to 5 of your claims.|notes|5',
+'a36|🔁|Back For More|Complete the same repeatable mission 3 times.|repeats|3',
+'a37|🎁|Sweet Surprise|Receive bonus points from your partner.|bonus|1',
+'a38|🤝|Trust Fall|Self-complete a mission in Trust Mode.|selfdone|1',
+'a39|🧱|Rebuilt|Try again after a "not quite" and nail it.|retry|1',
+'a40|🥇|Mission Master|Unlock 30 other achievements.|achs|30',
+// two-way
+'b20|💌|First Mission Sent|Send your partner a mission.|sent|1',
+'b21|📮|Generous Heart|Send your partner 10 missions.|sent|10',
+'b22|📬|Mission Control|Send your partner 25 missions.|sent|25',
+'b23|⚖️|Fair Judge|Approve 10 of your partner\'s missions.|given|10',
+'b24|📣|Cheerleader|Give bonus points on 5 approvals.|bonusgiven|5',
+'b25|🔄|Two-Way Street|Both send a mission and complete one.|twoway|1',
+// Harry's categories
+'b01|😘|Smooth Operator|Complete 5 Romance missions.|c_rom|5|harry',
+'b02|🥾|Trail Blazer|Complete 5 Adventure missions.|c_adv|5|harry',
+'b03|🧦|Cosy King|Complete 5 Cozy missions.|c_coz|5|harry',
+'b04|🍳|Chef Mode|Complete 5 Foodie missions.|c_food|5|harry',
+'b05|🎭|Dad Joke Dynamo|Complete 5 Silly missions.|c_sil|5|harry',
+'b06|🧽|Helping Hand|Complete 5 Acts of Service missions.|c_serv|5|harry',
+'b07|🍼|Dad-in-Training|Complete 5 Dad Prep missions.|c_dad|5|harry',
+'b08|🛎️|Pampering Pro|Complete 5 Pamper Sam missions.|c_pamp|5|harry',
+'b09|🌈|Man of Many Talents|Complete at least one mission in every category.|cats|8|harry',
+'b10|🏠|Domestic God|Complete 15 Acts of Service missions.|c_serv|15|harry',
+'b11|🦸|Dad Mode: Activated|Complete 15 Dad Prep missions.|c_dad|15|harry',
+// spicy (hidden unless 18+ mode is on)
+'b30|🔥|Spark|Complete your first spicy mission.|c_spicy|1||spicy',
+'b31|🌶️|Heating Up|Complete 5 spicy missions.|c_spicy|5||spicy',
+'b32|😏|Cheeky Sender|Send your partner 3 spicy missions.|spicysent|3||spicy',
+'b33|🙌|Boundaries Are Sexy|Pass on a spicy mission. Always allowed.|passes|1||spicy',
+'b34|🧯|Fire Starter|Complete 10 spicy missions.|c_spicy|10||spicy',
+];
+
+const ACHIEVEMENTS = ACH_SRC.map(line => {
+  const [id, emoji, name, desc, stat, goal, who, flag] = line.split('|');
+  return { id, emoji, name, desc, stat, goal: +goal, who: who || 'both', spicy: flag === 'spicy' };
 });

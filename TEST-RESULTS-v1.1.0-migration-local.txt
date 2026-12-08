@@ -1,0 +1,31 @@
+PASS phase-1 data was created by real v1.0.0 (cache mission-sam-v1.0.0, SW active)
+PASS Harry (Android): installed app updated to v1.1.0 after 3 launches
+PASS Sam (iPhone): installed app updated to v1.1.0 after 1 launches
+PASS service worker cache bumped, old v1 cache deleted — mission-us-v1.1.0
+PASS Sam: old cache deleted too — mission-us-v1.1.0
+PASS Harry: state migrated to v2, Game Master -> Harry
+PASS Harry: pair id preserved
+PASS Harry: all missions kept, from Harry to Sam
+PASS Harry: custom reward kept and authored by Harry for Sam
+PASS Harry: Sam's tallies preserved from his v1 data (earned 140, spent 40 => 100) — 100
+PASS Harry: his own balance starts at 0
+PASS Harry: v1 data kept as safety copy
+PASS Harry sees "what's new" welcome
+PASS Harry: romantic flag backfilled (Love Note counts as romance) — 15
+PASS Sam: state migrated, Player -> Sam
+PASS Sam: points kept (balance 75, earned 115, spent 40)
+PASS Sam: badges kept — 5 vs 5
+PASS Sam: history/timeline kept
+PASS Sam: Harry's custom reward still in her shop
+PASS Sam sees "what's new" welcome with safe-data note
+PASS Sam: shop shows 31 + 1 custom
+PASS Sam v1.1 accepts a v1.0.0 verification link (+25) — 100
+PASS Harry v1.1 opens a v1.0.0 claim link -> review sheet with her note
+PASS Sam gets v1.1 verification (+30) and balance 130 — 130
+PASS verification code present
+PASS both phones agree on tallies after catching up — [null,null]
+PASS digests identical — [[0,4,0,15,0,170,0,40],[0,4,0,15,0,170,0,40]]
+PASS Sam's Send tab now lists Harry's pack (90)
+PASS Harry (migrated) receives Sam's new mission
+PASS no page errors (Harry/Sam)
+30/30 passed
