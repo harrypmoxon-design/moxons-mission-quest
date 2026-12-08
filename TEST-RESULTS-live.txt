@@ -1,0 +1,71 @@
+PASS GM onboarding shown
+PASS GM home shown
+PASS GM role stored
+PASS manifest loads — {"ok":true,"name":"Mission: Sam","icons":4,"display":"standalone"}
+PASS service worker registered + active — {"state":"activated","scope":"https://harrypmoxon-design.github.io/moxons-mission-quest/"}
+PASS apple-touch-icon loads
+PASS iOS meta tags present
+PASS invite link generated
+PASS invite marked sent
+PASS player auto-role + connected modal — 🤝
+You are connected!
+
+Harry has set up your Mission app. Mi
+PASS player role & pair adopted
+PASS hash cleared after import
+PASS mission library lists 120 cards — 120
+PASS search filters
+PASS player got new mission
+PASS mission in player list w/ due & note
+PASS duplicate link is idempotent
+PASS claim link generated
+PASS player sees waiting state
+PASS points NOT awarded before approval
+PASS GM review modal shows note
+PASS GM balance 15 after approve+bonus — 15
+PASS player sees approval +15 and verification code — 🎉 Approved!  Love Note Ambush  +15 pts  Includes 5 bonus points 🎁  💬 Harry: “Best note ever”  Verification code SAM-6
+PASS player balance 15
+PASS First Steps badge unlocked + Sweet Surprise
+PASS verdict replay does not double-award
+PASS damaged/tampered link handled gracefully — 😕 That link looks broken  The link may have been cut off when it was shared. As
+PASS balance unchanged after tamper
+PASS GM opening a Player-bound link gets a friendly message
+PASS player sees "not quite" and no points
+PASS player balance 115 after epic — 115
+PASS Epic Hero + Rebuilt badges
+PASS rewards shop has 31 default rewards — 31
+PASS balance 75 after Foot Rub (40) — 75
+PASS unaffordable rewards disabled
+PASS GM notified of redemption
+PASS GM balance matches player (75) — 75
+PASS custom mission reaches player
+PASS GM sees sync-needed banner
+PASS custom reward reaches player
+PASS trust mode synced to player
+PASS player button says Mark complete
+PASS trust: points awarded instantly (75+25) — 100
+PASS Trust Fall badge
+PASS GM auto-recorded trust completion — 100
+PASS no horizontal overflow: gm home — {"sw":412,"cw":412,"v":412,"vc":412}
+PASS no horizontal overflow: gm missions — {"sw":412,"cw":412,"v":412,"vc":412}
+PASS no horizontal overflow: gm rewards — {"sw":412,"cw":412,"v":412,"vc":412}
+PASS no horizontal overflow: gm badges — {"sw":412,"cw":412,"v":412,"vc":412}
+PASS no horizontal overflow: gm more — {"sw":412,"cw":412,"v":412,"vc":412}
+PASS no horizontal overflow: pl home — {"sw":393,"cw":393,"v":393,"vc":393}
+PASS no horizontal overflow: pl missions — {"sw":393,"cw":393,"v":393,"vc":393}
+PASS no horizontal overflow: pl rewards — {"sw":393,"cw":393,"v":393,"vc":393}
+PASS no horizontal overflow: pl badges — {"sw":393,"cw":393,"v":393,"vc":393}
+PASS no horizontal overflow: pl more — {"sw":393,"cw":393,"v":393,"vc":393}
+PASS badge count text
+PASS dark theme applied
+PASS export JSON structure
+PASS reset shows onboarding
+PASS import restores all data
+PASS bad backup rejected — That file is not a Mission: Sam backup.
+PASS SW controls page
+PASS offline reload works and data intact
+PASS fresh phone + mission link auto-joins as Player
+PASS iOS shows copy-code hint when not standalone
+PASS paste-a-code accepts link in surrounding text
+PASS no console/page errors (GM)
+PASS no console/page errors (Player)
